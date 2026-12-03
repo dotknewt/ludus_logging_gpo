@@ -13,7 +13,6 @@ Configure Windows domain logging policy and check its preconditions.
 roles:
   - name: dotknewt.ludus_logging_gpo
     src: https://github.com/dotknewt/ludus_logging_gpo
-    version: 2.0.0
 collections:
   - name: ansible.windows
 ```

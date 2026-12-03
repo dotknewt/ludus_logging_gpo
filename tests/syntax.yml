@@ -10,6 +10,6 @@
       ansible.builtin.fail:
         msg: This play is for ansible-playbook --syntax-check only.
   vars:
-    windows_logging_policy_management_host: localhost
+    ludus_logging_gpo_management_host: localhost
   roles:
-    - role: dotknewt.windows_logging_policy
+    - role: dotknewt.ludus_logging_gpo

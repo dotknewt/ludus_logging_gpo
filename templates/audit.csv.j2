@@ -16,7 +16,7 @@ Machine Name,Policy Target,Subcategory,Subcategory GUID,Inclusion Setting,Exclus
   '{0cce9244-69ae-11d9-bed3-505054503030}': 'Detailed File Share',
   '{0cce9227-69ae-11d9-bed3-505054503030}': 'Other Object Access Events'
 } -%}
-{% for item in windows_logging_policy_audit_subcategories -%}
+{% for item in ludus_logging_gpo_audit_subcategories -%}
 {% set setting = 3 if item.success and item.failure else (1 if item.success else (2 if item.failure else 4)) -%}
 {% set inclusion = 'Success and Failure' if setting == 3 else ('Success' if setting == 1 else ('Failure' if setting == 2 else 'No Auditing')) -%}
 ,System,{{ audit_names[item.guid | lower] }},{{ item.guid | lower }},{{ inclusion }},,{{ setting }}

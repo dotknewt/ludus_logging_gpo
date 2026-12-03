@@ -1,6 +1,6 @@
 ---
 galaxy_info:
-  role_name: windows_logging_policy
+  role_name: ludus_logging_gpo
   author: dotknewt
   description: Configure Windows domain logging policy and check its preconditions.
   license: AGPL-3.0-or-later

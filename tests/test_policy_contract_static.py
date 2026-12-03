@@ -42,29 +42,29 @@ SUPPORTED_AUDIT_PREFIXES = """
 """.split()
 
 EXPECTED_DEFAULTS = {
-    "windows_logging_policy_domain": "",
-    "windows_logging_policy_server": "",
-    "windows_logging_policy_owner_id": "ludus-windows-logging-policy",
-    "windows_logging_policy_state_dir": r"C:\ProgramData\Ludus\WindowsLoggingPolicy",
-    "windows_logging_policy_logging_enabled": False,
-    "windows_logging_policy_enrollment_enabled": False,
-    "windows_logging_policy_defender_disable_policy_enabled": False,
-    "windows_logging_policy_names": {"logging": "Ludus-Logging",
+    "ludus_logging_gpo_domain": "",
+    "ludus_logging_gpo_server": "",
+    "ludus_logging_gpo_owner_id": "ludus-windows-logging-policy",
+    "ludus_logging_gpo_state_dir": r"C:\ProgramData\Ludus\WindowsLoggingPolicy",
+    "ludus_logging_gpo_logging_enabled": False,
+    "ludus_logging_gpo_enrollment_enabled": False,
+    "ludus_logging_gpo_defender_disable_policy_enabled": False,
+    "ludus_logging_gpo_names": {"logging": "Ludus-Logging",
                                      "enrollment": "Ludus-CertEnroll",
                                      "defender": "Ludus-DisableDefender"},
-    "windows_logging_policy_links": {"logging": [], "enrollment": [], "defender": []},
-    "windows_logging_policy_audit_subcategories": [
+    "ludus_logging_gpo_links": {"logging": [], "enrollment": [], "defender": []},
+    "ludus_logging_gpo_audit_subcategories": [
         {"guid": guid, "success": True, "failure": True}
         for guid in AUDIT_GUIDS
     ],
-    "windows_logging_policy_powershell": {"module_logging_enabled": True,
+    "ludus_logging_gpo_powershell": {"module_logging_enabled": True,
         "module_names": ["*"], "script_block_logging_enabled": True,
         "script_block_invocation_logging_enabled": True, "transcription_enabled": True,
         "transcription_invocation_header": True, "transcription_directory": r"C:\Transcripts"},
-    "windows_logging_policy_enrollment": {"renew_update_revoke": True,
+    "ludus_logging_gpo_enrollment": {"renew_update_revoke": True,
         "update_templates": True, "offline_expiration_percent": 10,
         "offline_expiration_store": "MY"},
-    "windows_logging_policy_defender": {"disable_antispyware": True,
+    "ludus_logging_gpo_defender": {"disable_antispyware": True,
                                         "disable_realtime_monitoring": True},
 }
 
@@ -167,22 +167,22 @@ class PolicyContractStatic(unittest.TestCase):
     def test_default_policy_safety_is_explicit(self):
         defaults = ARTIFACTS.yaml(self, "defaults/main.yml")
         enabled = [
-            "windows_logging_policy_logging_enabled",
-            "windows_logging_policy_enrollment_enabled",
-            "windows_logging_policy_defender_disable_policy_enabled",
+            "ludus_logging_gpo_logging_enabled",
+            "ludus_logging_gpo_enrollment_enabled",
+            "ludus_logging_gpo_defender_disable_policy_enabled",
         ]
         self.assertTrue(all(defaults.get(name) is False for name in enabled))
-        self.assertEqual(defaults.get("windows_logging_policy_links"), {
+        self.assertEqual(defaults.get("ludus_logging_gpo_links"), {
             "logging": [], "enrollment": [], "defender": [],
         })
-        self.assertEqual(len(defaults["windows_logging_policy_audit_subcategories"]), 15)
+        self.assertEqual(len(defaults["ludus_logging_gpo_audit_subcategories"]), 15)
         self.assertEqual(set(defaults), set(EXPECTED_DEFAULTS),
                          "extra defaults, including a second Defender opt-in, are forbidden")
 
     def test_metadata_artifacts(self):
         galaxy = ARTIFACTS.yaml(self, "meta/main.yml").get("galaxy_info")
         self.assertIsInstance(galaxy, dict)
-        self.assertEqual(galaxy.get("role_name"), "windows_logging_policy")
+        self.assertEqual(galaxy.get("role_name"), "ludus_logging_gpo")
         self.assertEqual(galaxy.get("author"), "dotknewt")
 
     def test_public_helper_declarations_and_typed_parameters(self):

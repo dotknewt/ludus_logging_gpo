@@ -12,4 +12,4 @@
   vars:
     ludus_logging_gpo_management_host: localhost
   roles:
-    - role: dotknewt.ludus_logging_gpo
+    - role: '{{ playbook_dir | dirname }}'
